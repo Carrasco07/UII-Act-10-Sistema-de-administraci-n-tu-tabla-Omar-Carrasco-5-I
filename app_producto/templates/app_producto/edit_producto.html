@@ -1,0 +1,34 @@
+{% extends "app_producto/base.html" %}
+
+{% block body %}
+  <h3 class="text-center m-4">Actualizar Producto Mágico: {{ producto.nombre }}</h3>
+  <div class="row justify-content-center">
+    <div class="col-6">
+      <div class="card bg-light mb-3">
+        <div class="card-header">
+          <i class="fa-solid fa-pen-to-square fa-lg"></i> Actualizar datos del artículo
+        </div>
+        <div class="card-body">
+          <form action="" method="POST"> {# La acción vacía posteará a la misma URL #}
+            {% csrf_token %}
+            {# Renderiza el formulario con un estilo más limpio y adaptable con Bootstrap #}
+            {% for field in form %}
+                <div class="mb-3">
+                    <label for="{{ field.id_for_label }}" class="form-label">{{ field.label }}</label>
+                    {{ field }}
+                    {% if field.help_text %}
+                        <div class="form-text">{{ field.help_text }}</div>
+                    {% endif %}
+                    {% for error in field.errors %}
+                        <div class="alert alert-danger mt-1">{{ error }}</div>
+                    {% endfor %}
+                </div>
+            {% endfor %}
+            <button type="submit" class="btn btn-primary">Actualizar Producto</button>
+            <a href="{% url 'lista_productos' %}" class="btn btn-secondary">Cancelar</a> {# Cambiado a lista_productos #}
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+{% endblock %}
